@@ -1,62 +1,32 @@
 # disc-source
 
-Static software index for the repositories under [github.com/disc-source](https://github.com/disc-source). Built with plain HTML, CSS, ES modules, JSON, and Markdown—ready for GitHub Pages with no build step.
+Systems tools, debuggers, binary internals, and compact desktop utilities.
 
-## Preview Locally
+Browse screenshots, release links, and project details on the **[web index →](https://disc-source.github.io/disc-source/)**
 
-Serve the directory with Python 3 (or any static HTTP server):
+---
 
-```bash
-python3 -m http.server 8000
-```
+## Debugging & Binary Internals
 
-Then open `http://localhost:8000`.
+| Project | Summary | Stack | Latest |
+| --- | --- | --- | --- |
+| [**Archer**](https://github.com/disc-source/Archer) | Graphical debugger frontend with source-first and OllyDbg/x64dbg-style disassembly, registers, memory, and hex panes (`LLDB-DAP` & `GDB/MI3`). | SwiftUI, AppKit, CoreText | [`v0.2.1`](https://github.com/disc-source/Archer/releases/tag/v0.2.1) |
+| [**Machete**](https://github.com/disc-source/Machete) | Mach-O binary inspector showing headers, load commands, `__LINKEDIT` layout, symbols, strings, code signatures, and ObjC/Swift metadata. | Swift, SwiftUI, MachOParser | [`v1.2.0`](https://github.com/disc-source/Machete/releases/tag/v1.2.0) |
+| [**MachAtlas**](https://github.com/disc-source/MachAtlas) | Four-view Mach-O explorer mapping every byte with entropy visualization and page-by-page SHA-256 code signature verification. | Swift 6, SwiftUI, MachOParser | — |
+| [**MachOParser**](https://github.com/disc-source/MachOParser) | Presentation-free Swift 6 library and `binspect` CLI parsing Mach-O binaries, universal slices, and `ar` archives directly from bytes. | Swift 6, SwiftPM, CLI | — |
 
-## Adding a Repository
+## Menu Bar Utilities
 
-1. **Add screenshots or artwork** under `assets/projects/<slug>/`.
-2. **Add documentation** in `content/projects/<slug>.md`.
-3. **Add an entry** to `data/projects.json`:
-   ```json
-   {
-     "slug": "my-app",
-     "number": "08",
-     "title": "My App",
-     "tagline": "Short summary of what the software does.",
-     "date": "2026-12-11",
-     "status": "shipped",
-     "category": "Menu Bar",
-     "platform": "macOS 14+",
-     "releaseTag": "v1.0.0",
-     "notes": "Requires macOS 14+ or Swift 6.",
-     "featured": false,
-     "stack": ["SwiftUI", "AppKit"],
-     "links": {
-       "repo": "https://github.com/disc-source/my-app",
-       "download": "https://github.com/disc-source/my-app/releases/tag/v1.0.0"
-     },
-     "media": {
-       "cover": "assets/projects/my-app/screenshot.png",
-       "coverAlt": "Screenshot of My App",
-       "fit": "cover",
-       "gallery": [
-         {
-           "type": "image",
-           "src": "assets/projects/my-app/screenshot.png",
-           "alt": "Screenshot of My App",
-           "caption": "Main window."
-         }
-       ]
-     },
-     "storyFile": "content/projects/my-app.md"
-   }
-   ```
-4. **Validate before pushing**:
-   ```bash
-   python3 scripts/validate.py
-   python3 -m unittest discover -s tests -v
-   ```
+| Project | Summary | Stack | Latest |
+| --- | --- | --- | --- |
+| [**QuickSlots**](https://github.com/disc-source/QuickSlots) | Menu bar switcher for instant `1–9` app and window jumping with a floating mini HUD (`⌥Tab`). | SwiftUI, AppKit, Carbon, CGEventTap | [`v1.0.1`](https://github.com/disc-source/QuickSlots/releases/tag/v1.0.1) |
+| [**Scratchpad**](https://github.com/disc-source/Scratchpad) | Lightweight menu bar scratchpad with global hotkey, instant focus, inline find, and auto-save. | SwiftUI, AppKit, SMAppService | [`v1.0.0`](https://github.com/disc-source/Scratchpad/releases/tag/v1.0.0) |
+| [**NetAlive**](https://github.com/disc-source/NetAlive) | Real-time menu bar network monitor with throughput, HTTPS reachability probes, Wi-Fi diagnostics, and a local port manager. | SwiftUI, AppKit, NWPathMonitor, CoreWLAN | — |
 
-## Deploying to GitHub Pages
+---
 
-Push to `main` and enable **Settings → Pages → Source: GitHub Actions**. The workflow in `.github/workflows/pages.yml` validates the catalog, runs the smoke tests, and deploys automatically.
+## About
+
+Tools for inspecting how software works and staying out of the way—built primarily with Swift, AppKit, and Darwin APIs. Many of the projects here are vibecoded tools and explorations.
+
+<sub>Looking to preview or update the web index? See [SITE.md](SITE.md).</sub>
