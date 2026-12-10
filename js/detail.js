@@ -15,7 +15,7 @@ import {
   sanitizeRelativePath,
   isSafeExternalUrl,
 } from "./data.js";
-import { renderMarkdown } from "./markdown.js";
+import { renderMarkdownWithToc } from "./markdown.js";
 
 let activeGallery = [];
 let activeMediaIndex = 0;
@@ -143,6 +143,57 @@ function renderSpecRow(label, htmlContent) {
       <dd>${htmlContent}</dd>
     </div>
   `;
+}
+
+function renderToc(headings) {
+  if (!headings || headings.length < 2) return "";
+  return `
+    <nav class="doc-toc" aria-label="On this page">
+      <div class="doc-toc__header">On This Page</div>
+      <ul class="doc-toc__list">
+        ${headings
+          .map((h) => {
+            const subClass = h.level === 3 ? " doc-toc__link--sub" : "";
+            return `<li><a class="doc-toc__link${subClass}" href="#${escapeHtml(h.id)}" data-toc-id="${escapeHtml(h.id)}">${escapeHtml(h.text)}</a></li>`;
+          })
+          .join("")}
+      </ul>
+    </nav>
+  `;
+}
+
+function bindTocScrollSpy(headings) {
+  if (!headings || headings.length < 2 || !("IntersectionObserver" in window)) return;
+  const links = new Map();
+  for (const el of document.querySelectorAll("[data-toc-id]")) {
+    links.set(el.dataset.tocId, el);
+  }
+  if (!links.size) return;
+
+  const setActive = (id) => {
+    for (const [key, link] of links.entries()) {
+      link.setAttribute("aria-current", String(key === id));
+    }
+  };
+
+  setActive(headings[0].id);
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible.length > 0) {
+        setActive(visible[0].target.id);
+      }
+    },
+    { rootMargin: "-80px 0px -65% 0px", threshold: 0 }
+  );
+
+  for (const h of headings) {
+    const target = document.getElementById(h.id);
+    if (target) observer.observe(target);
+  }
 }
 
 function renderSpecSheet(project) {
@@ -330,9 +381,12 @@ async function init() {
     }
 
     let storyHtml = "";
+    let storyHeadings = [];
     try {
       const md = await loadMarkdown(project.storyFile);
-      storyHtml = renderMarkdown(md);
+      const rendered = renderMarkdownWithToc(md);
+      storyHtml = rendered.html;
+      storyHeadings = rendered.headings;
     } catch {
       storyHtml = `<p>Documentation unavailable for this repository.</p>`;
     }
@@ -362,9 +416,14 @@ async function init() {
           <div class="detail-body__grid">
             <div class="detail-rail">
               ${renderSpecSheet(project)}
+              ${renderToc(storyHeadings)}
             </div>
             <div class="detail-main">
               ${renderMediaStage(project)}
+              <div class="doc-section-bar">
+                <span>Documentation &amp; Usage</span>
+                <span>${escapeHtml(project.title)}</span>
+              </div>
               <article class="prose" id="project-story">
                 ${storyHtml}
               </article>
@@ -376,6 +435,7 @@ async function init() {
     `;
 
     updateMainMedia(0);
+    bindTocScrollSpy(storyHeadings);
 
     for (const thumb of document.querySelectorAll(".media-thumb")) {
       thumb.addEventListener("click", () => {

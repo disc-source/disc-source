@@ -1,36 +1,93 @@
 ## Overview
 
-**Archer** is a native **macOS 14+** graphical debugger frontend built with **SwiftUI + AppKit**. It provides a source-first debugging workflow alongside an OllyDbg/x64dbg-style workspace with disassembly, registers, memory, and hex panes.
+**Archer** is a graphical debugger frontend built with **SwiftUI + AppKit**, designed around a **source-first** workflow that drops into an **OllyDbg/x64dbg-style disassembly, register, and memory workspace**.
 
-## Architecture & Backends
+It is built around a pluggable `DebuggerBackend` architecture so new adapters (such as other DAP servers or `rr`) plug in behind the same protocol without touching the UI:
 
-Archer is structured around a pluggable `DebuggerBackend` protocol so new debugger adapters plug in without modifying the UI:
-
-- **`BackendGDBMI3`** — Remote and cross-target GDB over **GDB/MI3**, tuned for QEMU, OSDev, kernel `aarch64` & `x86_64` ELF stubs, `gdbserver`, OpenOCD, and SSH GDB.
-- **`BackendLLDB`** — Native macOS debugging of Mach-O `arm64` and `x86_64` executables via `lldb-dap`.
-- **`BackendMock`** — Built-in AArch64 and x86_64 kernel trace fixtures (`swift run Archer --mock`) for testing UI layouts and ergonomics without launching a target debugger.
-- **AppKit High-Density Panes** — CoreText and CoreGraphics panes inside `Sources/DebuggerUI` for disassembly flow arrows, register views, and hex dumps.
+- **`BackendGDBMI3`** — Remote and cross-target GDB over **GDB/MI3** (tuned for **QEMU / OSDev / Kernel** `aarch64` & `x86_64` ELF stubs, `gdbserver`, OpenOCD, and SSH GDB).
+- **`BackendLLDB`** — Native debugging of Mach-O `arm64` & `x86_64` executables through LLDB (via `lldb-dap`).
+- **`BackendMock`** — Built-in AArch64 & x86_64 kernel trace fixtures for instant UI ergonomics testing without launching QEMU. Only loaded when launched with `--mock` (e.g. `swift run Archer --mock`).
 
 ## Quick Start
 
 Requires macOS 14+ and Xcode 15.3+ (or Swift Command Line Tools):
 
 ```bash
-# Open in Xcode
+# Open modular workspace directly in Xcode
 open Package.swift
 
-# Build & launch from Terminal
+# Or build & launch from Terminal
 swift run Archer
 
-# Launch against the built-in mock backend
-swift run Archer --mock
-
-# Run headless unit tests
-scripts/test.sh
+# Run headless unit tests (uses the local XCTest runner in Tests/XCTest)
+scripts/test.sh              # all suites
+scripts/test.sh Registers    # only tests whose Class.method contains "Registers"
+swift run DebuggerUITests    # a single suite
 ```
 
-## Packaging & Releases
+Prebuilt `arm64` release archives (`Archer-macos-arm64.zip`) are available on [GitHub Releases](https://github.com/disc-source/Archer/releases/tag/v0.2.1).
 
-- Build a local release bundle with `scripts/package_app.sh`.
-- Prebuilt `arm64` archives (`Archer-macos-arm64.zip`) are published on [GitHub Releases](https://github.com/disc-source/Archer/releases/tag/v0.2.1).
-- Runtime logs are emitted to macOS unified logging under subsystem `dev.sahayaraj.archer` (`gdb`, `lldb`, `wire`, and `session` categories).
+## Connecting to QEMU (AArch64 / x86_64 OSDev)
+
+1. Start QEMU paused with its GDB stub:
+   ```bash
+   qemu-system-aarch64 -M virt -cpu cortex-a72 -kernel kernel.elf -nographic -s -S
+   ```
+2. In **Archer**, on the connection screen pick **GDB/MI3 Remote**, select your cross-GDB binary (e.g. `aarch64-elf-gdb`, `x86_64-elf-gdb`, or `gdb`), set `localhost:1234`, attach your `kernel.elf`, and connect.
+3. Switch perspectives anytime:
+   - `Cmd+1` — **Source-First**
+   - `Cmd+2` — **Hybrid Source + Disassembly** (synced line ↔ instruction + jump arrows)
+   - `Cmd+3` — **Disassembly / Reverse Engineering** (4-pane Disasm, Registers, Hex, Stack)
+
+## Launch Scripts
+
+All scripts build the app first (set `NO_BUILD=1` to skip, `CONFIG=release` for a release build) and pass extra arguments through to the app. Run `scripts/run.sh --help` to list every launch option.
+
+| Script | What it does |
+| --- | --- |
+| `scripts/run.sh` | Build and launch Archer |
+| `scripts/run_gdb.sh [[host:]port]` | Connect to a GDB remote stub (QEMU `-s`, `gdbserver`, OpenOCD) over TCP |
+| `scripts/run_lldb.sh <program>` | Debug a local executable under LLDB (`lldb-dap`) |
+| `scripts/run_mock.sh [arm\|x86\|<fixture-id>]` | Launch against the built-in mock backend |
+| `scripts/run_logged.sh` | Launch with backend wire-traffic logging (`--log-traffic`) |
+| `scripts/run_no_mock.sh` | Launch with only the real backends (drops `--mock`) |
+| `scripts/test.sh [filter]` | Run the unit test suites |
+| `scripts/package_app.sh [version]` | Build a release `dist/Archer.app` bundle |
+
+Examples:
+
+```bash
+scripts/run_gdb.sh 1234 --symbol-file-path build/kernel.elf --arch x86_64
+scripts/run_lldb.sh .build/debug/hello --executable-args "a b" --no-stop-on-entry
+scripts/run_mock.sh x86 --syntax att
+```
+
+To test against live debuggers rather than the mock backend, `TestAssets/` holds small C, C++, Rust, and Swift programs for LLDB and freestanding `aarch64`/`x86_64` kernels for QEMU, with helper scripts that build them and launch Archer connected (`TestAssets/debug_lldb.sh rust`, `TestAssets/debug_qemu.sh x86_64`). See [TestAssets/README.md](https://github.com/disc-source/Archer/blob/main/TestAssets/README.md).
+
+## Logging & Diagnostics
+
+Archer logs to unified logging under subsystem `dev.sahayaraj.archer`, with categories `gdb`, `lldb`, `wire` (every message sent to or received from `gdb` / `lldb-dap`), and `session` (connection and fetch failures, failed actions, symbols loaded). By default only `notice` and `error` messages are kept.
+
+```bash
+# Watch everything, debug included (full path avoids zsh's built-in `log`)
+/usr/bin/log stream --level debug --predicate 'subsystem == "dev.sahayaraj.archer"'
+
+# Configure log retention (add --category gdb|lldb|wire|session for one channel)
+sudo /usr/bin/log config --subsystem dev.sahayaraj.archer --mode level:debug
+sudo /usr/bin/log config --subsystem dev.sahayaraj.archer --mode level:off
+sudo /usr/bin/log config --subsystem dev.sahayaraj.archer --reset
+```
+
+`--log-traffic` (or `scripts/run_logged.sh`) shows pretty-printed wire traffic in a dedicated **Wire Log** tab next to **Console**. The Console tab displays only the debugged program's output; debugger commands, replies, and stderr appear in the backend tab (GDB or LLDB).
+
+## Project Layout
+
+| Module | Role |
+| --- | --- |
+| `Sources/DebuggerCore` | Backend protocol, immutable models, diff engine, branch analyzer (no UI or GDB specifics) |
+| `Sources/DebuggerUI` | SwiftUI shell plus AppKit (CoreText/CoreGraphics) high-density panes |
+| `Sources/BackendGDBMI3` | GDB/MI3 driver for QEMU, OSDev, embedded, and remote/cross GDB targets |
+| `Sources/BackendLLDB` | LLDB driver over the Debug Adapter Protocol (`lldb-dap`) |
+| `Sources/BackendMock` | Deterministic mock backend with kernel fixtures |
+| `Sources/Archer` | App executable that wires the UI to the backends |
+| `Tests/` | Per-module test suites plus a local XCTest runner for CLT-only builds |
