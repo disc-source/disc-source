@@ -421,7 +421,7 @@ async function init() {
             <div class="detail-main">
               ${renderMediaStage(project)}
               <div class="doc-section-bar">
-                <span>Documentation &amp; Usage</span>
+                <span>Project Information</span>
                 <span>${escapeHtml(project.title)}</span>
               </div>
               <article class="prose" id="project-story">

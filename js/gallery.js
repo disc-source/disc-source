@@ -131,7 +131,7 @@ function renderCard(project, index) {
         </div>
       </div>
       <div class="project-card__footer">
-        <a href="${href}" class="project-card__inspect">Docs →</a>
+        <a href="${href}" class="project-card__inspect">Details →</a>
         <div class="project-card__ext">${links.join("")}</div>
       </div>
     </article>
@@ -150,7 +150,7 @@ function renderListRow(project, index) {
       <div class="list-row__vibe">${renderMetaChips(project, true)}</div>
       <div class="list-row__status">${renderStatusBadge(project.status)}</div>
       <div class="list-row__action">
-        <a href="${href}" class="project-card__inspect">Docs →</a>
+        <a href="${href}" class="project-card__inspect">Details →</a>
       </div>
     </article>
   `;
@@ -213,7 +213,7 @@ function renderCatalog() {
           <span>Summary</span>
           <span>Category &amp; Stack</span>
           <span>Status</span>
-          <span style="text-align:right;">Docs</span>
+          <span style="text-align:right;">Details</span>
         </div>
         ${filtered.map((p, i) => renderListRow(p, i)).join("")}
       </div>
