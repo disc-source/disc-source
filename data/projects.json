@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "site": {
+    "title": "disc-source",
+    "headline": "Systems tools, debuggers, and binary internals.",
+    "description": "An index of repositories from github.com/disc-source—covering debugging frontends, Mach-O binary parsing, runtime metadata, and lightweight desktop utilities.",
+    "repoUrl": "https://github.com/disc-source"
+  },
+  "projects": [
+    {
+      "slug": "archer",
+      "number": "01",
+      "title": "Archer",
+      "tagline": "Graphical debugger frontend in SwiftUI + AppKit with OllyDbg/x64dbg-style disassembly, registers, memory, and hex panes.",
+      "date": "2026-12-10",
+      "status": "shipped",
+      "category": "Developer Tools",
+      "platform": "macOS 14+ (arm64 / x86_64)",
+      "releaseTag": "v0.2.1",
+      "notes": "Requires macOS 14+ or Xcode 15.3+ to build from source; prebuilt arm64 archive available.",
+      "featured": true,
+      "stack": ["SwiftUI", "AppKit", "CoreText", "LLDB-DAP", "GDB/MI3"],
+      "links": {
+        "repo": "https://github.com/disc-source/Archer",
+        "download": "https://github.com/disc-source/Archer/releases/tag/v0.2.1"
+      },
+      "media": {
+        "cover": "assets/projects/archer/screenshot.png",
+        "coverAlt": "Archer debugging a Rust program under LLDB with source, mixed disassembly, flow arrows, registers, locals, and hex dump",
+        "fit": "cover",
+        "gallery": [
+          {
+            "type": "image",
+            "src": "assets/projects/archer/screenshot.png",
+            "alt": "Archer hybrid debugging perspective on macOS",
+            "caption": "Archer debugging a Rust binary under LLDB in the Hybrid perspective: source, mixed disassembly with flow arrows, registers, locals, and hex dump."
+          }
+        ]
+      },
+      "storyFile": "content/projects/archer.md"
+    },
+    {
+      "slug": "machete",
+      "number": "02",
+      "title": "Machete",
+      "tagline": "Mach-O binary inspector displaying headers, load commands, __LINKEDIT layout, symbols, code signatures, and ObjC/Swift metadata.",
+      "date": "2026-12-10",
+      "status": "shipped",
+      "category": "Binary Analysis",
+      "platform": "macOS 14+ (arm64)",
+      "releaseTag": "v1.2.0",
+      "notes": "Zero third-party dependencies; parses binaries directly via MachOParser without invoking otool, nm, or codesign.",
+      "featured": true,
+      "stack": ["Swift", "SwiftUI", "MachOParser"],
+      "links": {
+        "repo": "https://github.com/disc-source/Machete",
+        "download": "https://github.com/disc-source/Machete/releases/tag/v1.2.0"
+      },
+      "media": {
+        "cover": "assets/projects/machete/screenshot-light.png",
+        "coverAlt": "Machete inspecting /usr/bin/xxd in light mode with navigable structure tree, load command table, and highlighted bytes",
+        "fit": "cover",
+        "gallery": [
+          {
+            "type": "image",
+            "src": "assets/projects/machete/screenshot-light.png",
+            "alt": "Machete light mode inspecting /usr/bin/xxd",
+            "caption": "Light mode: inspecting /usr/bin/xxd with structure tree, load commands table, and linked byte selection."
+          },
+          {
+            "type": "image",
+            "src": "assets/projects/machete/screenshot-dark.png",
+            "alt": "Machete dark mode inspecting /usr/bin/xxd",
+            "caption": "Dark mode: Mach-O tree navigation with __TEXT segment fields and highlighted bytes."
+          }
+        ]
+      },
+      "storyFile": "content/projects/machete.md"
+    },
+    {
+      "slug": "machatlas",
+      "number": "03",
+      "title": "MachAtlas",
+      "tagline": "Four-view Mach-O explorer that maps every byte of a binary, visualizes section entropy, and verifies SHA-256 code signature pages.",
+      "date": "2026-12-10",
+      "status": "prototype",
+      "category": "Binary Analysis",
+      "platform": "macOS 14+ (Swift 6)",
+      "notes": "Builds directly with SwiftPM and Command Line Tools; supports executables, universal binaries, dylibs, bundles, and object files.",
+      "featured": true,
+      "stack": ["Swift 6", "SwiftUI", "MachOParser"],
+      "links": {
+        "repo": "https://github.com/disc-source/MachAtlas"
+      },
+      "media": {
+        "cover": "assets/projects/machatlas/cover.svg",
+        "coverAlt": "MachAtlas diagram showing file layout strip, entropy byte map, and linked hex view",
+        "fit": "cover",
+        "gallery": [
+          {
+            "type": "image",
+            "src": "assets/projects/machatlas/cover.svg",
+            "alt": "MachAtlas four-view binary inspection overview",
+            "caption": "Overview of MachAtlas's proportional file layout strip, entropy byte map, and bidirectional field-to-hex linking."
+          },
+          {
+            "type": "image",
+            "src": "assets/projects/machatlas/app-icon.png",
+            "alt": "MachAtlas app icon drawn in SwiftUI code via AppIconArt",
+            "caption": "App icon generated from SwiftUI vector code via scripts/make_icon.sh."
+          }
+        ]
+      },
+      "storyFile": "content/projects/machatlas.md"
+    },
+    {
+      "slug": "machoparser",
+      "number": "04",
+      "title": "MachOParser",
+      "tagline": "Presentation-free Swift 6 library and binspect CLI that parses Mach-O binaries, universal slices, and ar archives directly from bytes.",
+      "date": "2026-12-10",
+      "status": "prototype",
+      "category": "Swift Package & CLI",
+      "platform": "macOS 14+ (Swift 6)",
+      "notes": "Zero external dependencies; shared parser package used by Machete and MachAtlas.",
+      "featured": false,
+      "stack": ["Swift 6", "SwiftPM", "CLI"],
+      "links": {
+        "repo": "https://github.com/disc-source/MachOParser"
+      },
+      "media": {
+        "cover": "assets/projects/machoparser/cover.svg",
+        "coverAlt": "MachOParser Swift 6 library and binspect CLI overview",
+        "fit": "cover",
+        "gallery": [
+          {
+            "type": "image",
+            "src": "assets/projects/machoparser/cover.svg",
+            "alt": "MachOParser Swift API and binspect CLI output",
+            "caption": "1:1 C-header structs with exact ByteSpan tracking and streaming MachOWalker / MachOVisitor traversal."
+          }
+        ]
+      },
+      "storyFile": "content/projects/machoparser.md"
+    },
+    {
+      "slug": "quickslots",
+      "number": "05",
+      "title": "QuickSlots",
+      "tagline": "Menu bar switcher for instant 1–9 app and window jumping—without cycling through ⌘Tab.",
+      "date": "2026-12-08",
+      "status": "shipped",
+      "category": "Menu Bar",
+      "platform": "macOS 13+ (Universal)",
+      "releaseTag": "v1.0.1",
+      "notes": "Universal macOS release (arm64 + x86_64). Zero network access, zero telemetry, event-driven idle behavior.",
+      "featured": true,
+      "stack": ["SwiftUI", "AppKit", "Carbon", "CGEventTap"],
+      "links": {
+        "repo": "https://github.com/disc-source/QuickSlots",
+        "download": "https://github.com/disc-source/QuickSlots/releases/tag/v1.0.1"
+      },
+      "media": {
+        "cover": "assets/projects/quickslots/mini-hud.png",
+        "coverAlt": "QuickSlots Mini Cmd+Tab HUD showing numbered 1–9 app slots",
+        "fit": "contain",
+        "gallery": [
+          {
+            "type": "image",
+            "src": "assets/projects/quickslots/mini-hud.png",
+            "alt": "QuickSlots Mini HUD (Option+Tab)",
+            "caption": "Mini Cmd+Tab HUD (⌥Tab) for instant 1–9 slot activation."
+          },
+          {
+            "type": "image",
+            "src": "assets/projects/quickslots/popover.jpg",
+            "alt": "QuickSlots Menu Bar Popover (Option+Space)",
+            "caption": "Menu bar popover (⌥Space) with drag-and-drop and keyboard slot assignment."
+          }
+        ]
+      },
+      "storyFile": "content/projects/quickslots.md"
+    },
+    {
+      "slug": "scratchpad",
+      "number": "06",
+      "title": "Scratchpad",
+      "tagline": "Lightweight menu bar scratchpad with global hotkey, instant focus, auto-save, and inline find.",
+      "date": "2026-12-08",
+      "status": "shipped",
+      "category": "Menu Bar",
+      "platform": "macOS 13+",
+      "releaseTag": "v1.0.0",
+      "notes": "Available as macOS .dmg and .zip releases with SHA-256 checksums; saves plain UTF-8 text locally.",
+      "featured": false,
+      "stack": ["SwiftUI", "AppKit", "SMAppService"],
+      "links": {
+        "repo": "https://github.com/disc-source/Scratchpad",
+        "download": "https://github.com/disc-source/Scratchpad/releases/tag/v1.0.0"
+      },
+      "media": {
+        "cover": "assets/projects/scratchpad/screenshot.png",
+        "coverAlt": "Scratchpad popover open in the macOS menu bar",
+        "fit": "contain",
+        "gallery": [
+          {
+            "type": "image",
+            "src": "assets/projects/scratchpad/screenshot.png",
+            "alt": "Scratchpad menu bar popover",
+            "caption": "Menu-bar-only (LSUIElement) plain-text scratchpad with instant keyboard focus, inline find (⌘F), and configurable global hotkey."
+          }
+        ]
+      },
+      "storyFile": "content/projects/scratchpad.md"
+    },
+    {
+      "slug": "netalive",
+      "number": "07",
+      "title": "NetAlive",
+      "tagline": "Real-time menu bar network monitor with upload/download speeds, active reachability probes, Wi-Fi diagnostics, and a local port manager.",
+      "date": "2026-12-08",
+      "status": "experiment",
+      "category": "Menu Bar",
+      "platform": "macOS 13+",
+      "notes": "Builds with Swift 5.9+ Command Line Tools or Xcode 15+; supports Start at Login via SMAppService.",
+      "featured": false,
+      "stack": ["SwiftUI", "AppKit", "NWPathMonitor", "CoreWLAN", "lsof"],
+      "links": {
+        "repo": "https://github.com/disc-source/NetAlive"
+      },
+      "media": {
+        "cover": "assets/projects/netalive/screenshot.png",
+        "coverAlt": "NetAlive macOS menu bar indicator and diagnostics popover",
+        "fit": "contain",
+        "gallery": [
+          {
+            "type": "image",
+            "src": "assets/projects/netalive/screenshot.png",
+            "alt": "NetAlive macOS menu bar and popover screenshot",
+            "caption": "Menu bar throughput monitor paired with live HTTPS reachability probes, Wi-Fi RSSI/SNR diagnostics, and an open local ports inspector."
+          }
+        ]
+      },
+      "storyFile": "content/projects/netalive.md"
+    }
+  ]
+}

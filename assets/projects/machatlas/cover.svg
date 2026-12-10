@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#2A2A26" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="800" fill="#121210"/>
+  <rect width="1280" height="800" fill="url(#grid)" opacity="0.55"/>
+
+  <!-- Top chrome bar -->
+  <rect x="64" y="56" width="1152" height="688" fill="#171714" stroke="#34342F" stroke-width="1.5"/>
+  <line x1="64" y1="112" x2="1216" y2="112" stroke="#34342F" stroke-width="1.5"/>
+  <circle cx="94" cy="84" r="6" fill="#D9381E"/>
+  <circle cx="116" cy="84" r="6" fill="#68665E"/>
+  <circle cx="138" cy="84" r="6" fill="#68665E"/>
+  <text x="174" y="89" fill="#F2F1EC" font-family="SF Mono, Menlo, monospace" font-size="14" letter-spacing="1.5">MACHATLAS — /USR/BIN/XXD (ARM64 SLICE)</text>
+  <text x="1186" y="89" text-anchor="end" fill="#918F86" font-family="SF Mono, Menlo, monospace" font-size="12">SHA-256 SIGNATURE · VERIFIED</text>
+
+  <!-- Proportional file layout strip -->
+  <text x="96" y="150" fill="#918F86" font-family="SF Mono, Menlo, monospace" font-size="12" letter-spacing="1.5">FILE LAYOUT STRIP — 100% BYTE COVERAGE</text>
+  <rect x="96" y="166" width="1088" height="44" fill="#10100E" stroke="#34342F" stroke-width="1"/>
+  <rect x="97" y="167" width="64" height="42" fill="#D9381E"/>
+  <rect x="163" y="167" width="180" height="42" fill="#E6E4DC"/>
+  <rect x="345" y="167" width="380" height="42" fill="#3B6EE8"/>
+  <rect x="727" y="167" width="160" height="42" fill="#2A8F5C"/>
+  <rect x="889" y="167" width="194" height="42" fill="#C97C14"/>
+  <rect x="1085" y="167" width="98" height="42" fill="#4C4B45"/>
+
+  <text x="104" y="232" fill="#D9381E" font-family="SF Mono, Menlo, monospace" font-size="11">HEADER</text>
+  <text x="168" y="232" fill="#E6E4DC" font-family="SF Mono, Menlo, monospace" font-size="11">LOAD COMMANDS</text>
+  <text x="350" y="232" fill="#6A9CFF" font-family="SF Mono, Menlo, monospace" font-size="11">__TEXT / __DATA SEGMENTS</text>
+  <text x="732" y="232" fill="#34C77B" font-family="SF Mono, Menlo, monospace" font-size="11">__LINKEDIT</text>
+  <text x="894" y="232" fill="#F0A429" font-family="SF Mono, Menlo, monospace" font-size="11">CODE SIGNATURE</text>
+
+  <!-- Split panes -->
+  <line x1="64" y1="262" x2="1216" y2="262" stroke="#34342F" stroke-width="1"/>
+  <line x1="430" y1="262" x2="430" y2="744" stroke="#34342F" stroke-width="1"/>
+  <line x1="820" y1="262" x2="820" y2="744" stroke="#34342F" stroke-width="1"/>
+
+  <!-- Left: Structure outline -->
+  <text x="96" y="300" fill="#918F86" font-family="SF Mono, Menlo, monospace" font-size="12" letter-spacing="1.5">01 / STRUCTURE</text>
+  <rect x="88" y="320" width="318" height="32" fill="#242420"/>
+  <text x="102" y="341" fill="#F2F1EC" font-family="SF Mono, Menlo, monospace" font-size="13">▸ mach_header_64          0x0000</text>
+  <text x="102" y="378" fill="#CAC8BF" font-family="SF Mono, Menlo, monospace" font-size="13">▾ LC_SEGMENT_64 (__TEXT)  0x0020</text>
+  <text x="122" y="410" fill="#918F86" font-family="SF Mono, Menlo, monospace" font-size="12">__text   (0x00003f40 · 14.2 KB)</text>
+  <text x="122" y="438" fill="#918F86" font-family="SF Mono, Menlo, monospace" font-size="12">__stubs  (0x00007780 · 1.1 KB)</text>
+  <text x="122" y="466" fill="#918F86" font-family="SF Mono, Menlo, monospace" font-size="12">__cstring(0x00007bf0 · 3.8 KB)</text>
+  <text x="102" y="504" fill="#CAC8BF" font-family="SF Mono, Menlo, monospace" font-size="13">▸ LC_DYLD_CHAINED_FIXUPS  0x0388</text>
+  <text x="102" y="538" fill="#CAC8BF" font-family="SF Mono, Menlo, monospace" font-size="13">▸ LC_SYMTAB               0x0410</text>
+  <text x="102" y="572" fill="#F0A429" font-family="SF Mono, Menlo, monospace" font-size="13">▸ LC_CODE_SIGNATURE       0x0498</text>
+  <text x="102" y="698" fill="#68665E" font-family="SF Mono, Menlo, monospace" font-size="11">SWIFTUI · MACOS 14+ · SWIFT 6</text>
+
+  <!-- Middle: Entropy & Byte Map -->
+  <text x="462" y="300" fill="#918F86" font-family="SF Mono, Menlo, monospace" font-size="12" letter-spacing="1.5">02 / ENTROPY BYTE MAP</text>
+  <g transform="translate(462, 326)">
+    <rect x="0" y="0" width="326" height="224" fill="#10100E" stroke="#2A2A26"/>
+    <!-- Entropy bars -->
+    <rect x="14" y="138" width="16" height="72" fill="#D9381E"/>
+    <rect x="38" y="102" width="16" height="108" fill="#D9381E"/>
+    <rect x="62" y="64" width="16" height="146" fill="#6A9CFF"/>
+    <rect x="86" y="42" width="16" height="168" fill="#6A9CFF"/>
+    <rect x="110" y="52" width="16" height="158" fill="#6A9CFF"/>
+    <rect x="134" y="34" width="16" height="176" fill="#6A9CFF"/>
+    <rect x="158" y="48" width="16" height="162" fill="#6A9CFF"/>
+    <rect x="182" y="176" width="16" height="34" fill="#4C4B45"/>
+    <rect x="206" y="188" width="16" height="22" fill="#4C4B45"/>
+    <rect x="230" y="92" width="16" height="118" fill="#34C77B"/>
+    <rect x="254" y="76" width="16" height="134" fill="#34C77B"/>
+    <rect x="278" y="58" width="16" height="152" fill="#F0A429"/>
+    <rect x="302" y="68" width="12" height="142" fill="#F0A429"/>
+  </g>
+  <text x="462" y="586" fill="#F2F1EC" font-family="Helvetica Neue, sans-serif" font-size="22" font-weight="600">Four synchronized views.</text>
+  <text x="462" y="616" fill="#918F86" font-family="Helvetica Neue, sans-serif" font-size="14">Structure · Layout · Symbols · Signature</text>
+  <text x="462" y="652" fill="#918F86" font-family="SF Mono, Menlo, monospace" font-size="12">PAGE 00..15 SHA-256  [16/16 MATCH]</text>
+
+  <!-- Right: Linked Hex View -->
+  <text x="852" y="300" fill="#918F86" font-family="SF Mono, Menlo, monospace" font-size="12" letter-spacing="1.5">03 / LINKED HEX</text>
+  <rect x="852" y="324" width="332" height="26" fill="#D9381E" opacity="0.24"/>
+  <g font-family="SF Mono, Menlo, monospace" font-size="12.5" fill="#CAC8BF">
+    <text x="858" y="342" fill="#F2F1EC">0000  CF FA ED FE 0C 00 00 01</text>
+    <text x="858" y="372">0008  00 00 00 00 02 00 00 00</text>
+    <text x="858" y="402">0010  12 00 00 00 88 06 00 00</text>
+    <text x="858" y="432">0018  85 00 20 00 00 00 00 00</text>
+    <text x="858" y="462" fill="#6A9CFF">0020  19 00 00 00 48 00 00 00</text>
+    <text x="858" y="492" fill="#6A9CFF">0028  5F 5F 50 41 47 45 5A 45</text>
+    <text x="858" y="522">0030  52 4F 00 00 00 00 00 00</text>
+    <text x="858" y="552">0038  00 00 00 00 00 00 00 00</text>
+    <text x="858" y="582">0040  00 00 00 00 01 00 00 00</text>
+    <text x="858" y="612" fill="#34C77B">0048  00 00 00 00 00 00 00 00</text>
+    <text x="858" y="642" fill="#918F86">MAGIC: MH_MAGIC_64 (ARM64)</text>
+    <text x="858" y="672" fill="#918F86">FLAGS: NOUNDEFS · DYLDLINK · PIE</text>
+  </g>
+</svg>

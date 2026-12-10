@@ -1,0 +1,173 @@
+/* ==========================================================================
+   disc-source — Swiss Editorial Design Tokens
+   Zero-dependency light & dark theme system
+   ========================================================================== */
+
+:root {
+  /* Palette — Archival Paper (Light) */
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface-subtle: #efede6;
+  --surface-hover: #fbfaf7;
+  --ink: #111110;
+  --ink-secondary: #3f3e3a;
+  --ink-muted: #68665e;
+  --rule: #d8d5cc;
+  --rule-strong: #111110;
+  --accent: #d9381e;
+  --accent-soft: rgba(217, 56, 30, 0.08);
+
+  /* Status tokens */
+  --status-shipped: #1a7f4b;
+  --status-prototype: #b86a00;
+  --status-experiment: #2b59c3;
+  --status-archived: #76746c;
+
+  /* Code & Prompt specimens */
+  --code-bg: #efede6;
+  --prompt-bg: #fbfaf7;
+  --prompt-border: #111110;
+
+  /* Typography */
+  --font-sans: "Helvetica Neue", "Neue Haas Grotesk Text Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+
+  /* Type scale */
+  --text-xs: 0.6875rem;   /* 11px */
+  --text-sm: 0.8125rem;   /* 13px */
+  --text-base: 0.9375rem; /* 15px */
+  --text-md: 1.0625rem;   /* 17px */
+  --text-lg: 1.375rem;    /* 22px */
+  --text-xl: 1.875rem;    /* 30px */
+  --text-2xl: clamp(2.125rem, 4.2vw, 3.625rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* Layout */
+  --container-max: 1360px;
+  --gutter: clamp(1rem, 3vw, 2.5rem);
+  --radius-none: 0px;
+  --radius-sm: 2px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 140ms;
+  --dur-med: 240ms;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  /* Palette — Archival Darkroom */
+  --bg: #0e0e0d;
+  --surface: #151513;
+  --surface-subtle: #1c1c19;
+  --surface-hover: #1b1b18;
+  --ink: #f2f1ec;
+  --ink-secondary: #cac8bf;
+  --ink-muted: #918f86;
+  --rule: #2a2a26;
+  --rule-strong: #f2f1ec;
+  --accent: #ff5a3c;
+  --accent-soft: rgba(255, 90, 60, 0.14);
+
+  /* Status tokens (dark-calibrated) */
+  --status-shipped: #34c77b;
+  --status-prototype: #f0a429;
+  --status-experiment: #6a9cff;
+  --status-archived: #8c8a82;
+
+  /* Code & Prompt specimens */
+  --code-bg: #1b1b18;
+  --prompt-bg: #181815;
+  --prompt-border: #f2f1ec;
+
+  color-scheme: dark;
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

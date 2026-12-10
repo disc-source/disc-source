@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <rect width="1280" height="800" fill="#F7F6F2"/>
+
+  <!-- Editorial Swiss frame -->
+  <rect x="56" y="52" width="1168" height="696" fill="#FFFFFF" stroke="#111110" stroke-width="1.5"/>
+  <line x1="56" y1="116" x2="1224" y2="116" stroke="#111110" stroke-width="1.5"/>
+  <line x1="640" y1="116" x2="640" y2="748" stroke="#D8D5CC" stroke-width="1.5"/>
+
+  <!-- Header metadata -->
+  <rect x="84" y="76" width="14" height="14" fill="#D9381E"/>
+  <text x="112" y="89" fill="#111110" font-family="SF Mono, Menlo, monospace" font-size="14" font-weight="700" letter-spacing="1.5">MACHOPARSER · SWIFT 6 PACKAGE + BINSPECT CLI</text>
+  <text x="1194" y="89" text-anchor="end" fill="#68665E" font-family="SF Mono, Menlo, monospace" font-size="12">ZERO EXTERNAL DEPENDENCIES</text>
+
+  <!-- Left column: Typography + Spec -->
+  <text x="92" y="182" fill="#D9381E" font-family="SF Mono, Menlo, monospace" font-size="12" letter-spacing="2">PURE BYTE-LEVEL PARSER</text>
+  <text x="92" y="256" fill="#111110" font-family="Helvetica Neue, Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-2">MachOParser</text>
+  <text x="92" y="302" fill="#3F3E3A" font-family="Helvetica Neue, Arial, sans-serif" font-size="20">1:1 C-header structs with exact ByteSpan</text>
+  <text x="92" y="330" fill="#3F3E3A" font-family="Helvetica Neue, Arial, sans-serif" font-size="20">tracking — no otool, nm, or codesign calls.</text>
+
+  <!-- Spec grid left bottom -->
+  <line x1="92" y1="382" x2="596" y2="382" stroke="#D8D5CC" stroke-width="1"/>
+  <g font-family="SF Mono, Menlo, monospace" font-size="13">
+    <text x="92" y="420" fill="#68665E">FORMATS</text>
+    <text x="236" y="420" fill="#111110">Thin · Fat32/64 · BSD/GNU ar</text>
+    <line x1="92" y1="440" x2="596" y2="440" stroke="#EFEDE6" stroke-width="1"/>
+
+    <text x="92" y="476" fill="#68665E">METADATA</text>
+    <text x="236" y="476" fill="#111110">ObjC · Swift 5 · Chained Fixups</text>
+    <line x1="92" y1="496" x2="596" y2="496" stroke="#EFEDE6" stroke-width="1"/>
+
+    <text x="92" y="532" fill="#68665E">SIGNING</text>
+    <text x="236" y="532" fill="#111110">SuperBlob · CDHash · BER/DER X.509</text>
+    <line x1="92" y1="552" x2="596" y2="552" stroke="#EFEDE6" stroke-width="1"/>
+
+    <text x="92" y="588" fill="#68665E">TRAVERSAL</text>
+    <text x="236" y="588" fill="#111110">MachOWalker · MachOVisitor</text>
+    <line x1="92" y1="608" x2="596" y2="608" stroke="#EFEDE6" stroke-width="1"/>
+
+    <text x="92" y="644" fill="#68665E">POWERS</text>
+    <text x="236" y="644" fill="#D9381E" font-weight="700">Machete.app + binspect CLI</text>
+  </g>
+
+  <!-- Right column: Terminal + Swift API preview -->
+  <rect x="680" y="156" width="504" height="260" fill="#111110"/>
+  <text x="704" y="192" fill="#918F86" font-family="SF Mono, Menlo, monospace" font-size="12">$ swift run binspect /bin/ls --summary</text>
+  <text x="704" y="226" fill="#F2F1EC" font-family="SF Mono, Menlo, monospace" font-size="13">FILE      /bin/ls (Universal · 2 slices)</text>
+  <text x="704" y="252" fill="#34C77B" font-family="SF Mono, Menlo, monospace" font-size="13">SLICE 0   x86_64  MH_EXECUTE · 18 cmds</text>
+  <text x="704" y="278" fill="#34C77B" font-family="SF Mono, Menlo, monospace" font-size="13">SLICE 1   arm64e  MH_EXECUTE · 18 cmds</text>
+  <text x="704" y="310" fill="#CAC8BF" font-family="SF Mono, Menlo, monospace" font-size="12.5">LINKEDIT  100% mapped · 0 unclaimed bytes</text>
+  <text x="704" y="336" fill="#CAC8BF" font-family="SF Mono, Menlo, monospace" font-size="12.5">DYLD      LC_DYLD_CHAINED_FIXUPS (4 segs)</text>
+  <text x="704" y="362" fill="#FF5A3C" font-family="SF Mono, Menlo, monospace" font-size="12.5">CDHASH    sha256:9f82c1…4e0b [SIGNED]</text>
+  <text x="704" y="394" fill="#68665E" font-family="SF Mono, Menlo, monospace" font-size="11.5">Parsed in 1.4 ms · Pure Swift 6</text>
+
+  <rect x="680" y="446" width="504" height="256" fill="#F7F6F2" stroke="#D8D5CC" stroke-width="1"/>
+  <text x="704" y="480" fill="#68665E" font-family="SF Mono, Menlo, monospace" font-size="11.5" letter-spacing="1.2">SWIFT API</text>
+  <g font-family="SF Mono, Menlo, monospace" font-size="13" fill="#111110">
+    <text x="704" y="516">import MachOParser</text>
+    <text x="704" y="550">let file = try BinaryFile(</text>
+    <text x="724" y="576">contentsOf: URL(fileURLWithPath: "/bin/ls")</text>
+    <text x="704" y="602">)</text>
+    <text x="704" y="636">for slice in file.slices {</text>
+    <text x="724" y="662">print(slice.archName, slice.image?.header)</text>
+    <text x="704" y="688">}</text>
+  </g>
+</svg>

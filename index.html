@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>disc-source — Software Index</title>
+  <meta name="description" content="An index of debuggers, binary inspection tools, and system utilities from github.com/disc-source.">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("disc-source-theme");
+        var theme = saved === "light" || saved === "dark"
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead__inner">
+      <div class="masthead__brand">
+        <a href="./index.html" class="brand-mark">
+          <span class="brand-mark__dot" aria-hidden="true"></span>
+          <span id="site-brand">disc-source</span>
+        </a>
+        <span class="masthead__meta" id="masthead-count">SOFTWARE INDEX</span>
+      </div>
+      <nav class="masthead__nav" aria-label="Primary">
+        <a href="./index.html" class="nav-link" aria-current="page">Index</a>
+        <a href="#about" class="nav-link">About</a>
+        <a id="masthead-repo" href="https://github.com/disc-source" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">
+          <span class="theme-toggle__swatch" aria-hidden="true"></span>
+          <span data-theme-label>Dark</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__main">
+          <p class="hero__eyebrow" id="hero-eyebrow">Repository Index · Systems &amp; Internals</p>
+          <h1 class="hero__title" id="hero-title">Systems tools, debuggers, and binary internals.</h1>
+        </div>
+        <div class="hero__aside">
+          <p class="hero__desc" id="hero-desc">
+            An index of repositories from github.com/disc-source—covering debugging frontends, Mach-O binary parsing, runtime metadata, and lightweight desktop utilities.
+          </p>
+          <div class="hero__telemetry" aria-label="Catalog summary">
+            <div>
+              <span class="telemetry-item__label">Projects</span>
+              <span class="telemetry-item__value" id="stat-total">—</span>
+            </div>
+            <div>
+              <span class="telemetry-item__label">Releases</span>
+              <span class="telemetry-item__value" id="stat-releases">—</span>
+            </div>
+            <div>
+              <span class="telemetry-item__label">Updated</span>
+              <span class="telemetry-item__value" id="stat-updated">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Filter and view options">
+      <div class="container toolbar__inner">
+        <div class="toolbar__group">
+          <div class="filter-tabs" role="group" aria-label="Filter by status" id="status-tabs">
+            <button type="button" class="filter-tab" data-status="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-tab" data-status="shipped" aria-pressed="false">Shipped</button>
+            <button type="button" class="filter-tab" data-status="prototype" aria-pressed="false">Prototype</button>
+            <button type="button" class="filter-tab" data-status="experiment" aria-pressed="false">Experiment</button>
+          </div>
+
+          <label class="sr-only" for="category-filter">Filter by category</label>
+          <select id="category-filter" class="filter-select" aria-label="Filter by category">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+
+        <div class="toolbar__group">
+          <label class="sr-only" for="search-input">Search projects</label>
+          <input
+            type="search"
+            id="search-input"
+            class="filter-search"
+            placeholder="Filter by name, stack, platform…"
+            autocomplete="off"
+          >
+
+          <div class="view-switcher" role="group" aria-label="Display layout">
+            <button type="button" class="view-btn" data-view="grid" aria-pressed="true">Grid</button>
+            <button type="button" class="view-btn" data-view="list" aria-pressed="false">List</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section" aria-label="Software catalog">
+      <div class="container">
+        <div id="catalog-root" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="colophon" id="about" aria-labelledby="about-heading">
+      <div class="container colophon__grid">
+        <div class="colophon__heading">
+          <p class="section-label">About</p>
+          <h2 class="colophon__title" id="about-heading">Tools for inspecting how software works.</h2>
+        </div>
+        <div class="colophon__body">
+          <p class="colophon__text">
+            This index catalogs repositories maintained under <code>github.com/disc-source</code>—centered on debugging, Mach-O binary formats, code-signature verification, and compact system utilities built with Swift, AppKit, and Darwin APIs. Many of the projects here are vibecoded tools and explorations.
+          </p>
+          <p class="colophon__text">
+            Each entry links directly to its GitHub repository, build steps, and prebuilt releases where available. The site itself is a static directory driven by <code>data/projects.json</code> and per-project Markdown files.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span id="footer-brand">disc-source · Software Index</span>
+      <a href="https://github.com/disc-source" target="_blank" rel="noopener noreferrer">github.com/disc-source ↗</a>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/gallery.js"></script>
+</body>
+</html>

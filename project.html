@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project — disc-source</title>
+  <meta name="description" content="Project details, specifications, screenshots, and documentation.">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("disc-source-theme");
+        var theme = saved === "light" || saved === "dark"
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead__inner">
+      <div class="masthead__brand">
+        <a href="./index.html" class="brand-mark">
+          <span class="brand-mark__dot" aria-hidden="true"></span>
+          <span id="site-brand">disc-source</span>
+        </a>
+        <span class="masthead__meta" id="detail-counter">PROJECT</span>
+      </div>
+      <nav class="masthead__nav" aria-label="Primary">
+        <a href="./index.html" class="nav-link">← Index</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">
+          <span class="theme-toggle__swatch" aria-hidden="true"></span>
+          <span data-theme-label>Dark</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="detail-root">
+    <section class="catalog-section">
+      <div class="container">
+        <div class="state-panel">
+          <p class="state-panel__text">Loading project…</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="lightbox" class="lightbox" aria-label="Media preview">
+    <div class="lightbox__header">
+      <span id="lightbox-counter">1 / 1</span>
+      <div style="display:flex;gap:0.5rem;">
+        <button type="button" class="btn" id="lightbox-prev" aria-label="Previous media">← Prev</button>
+        <button type="button" class="btn" id="lightbox-next" aria-label="Next media">Next →</button>
+        <button type="button" class="btn" id="lightbox-close" aria-label="Close preview">Close ✕</button>
+      </div>
+    </div>
+    <div class="lightbox__body" id="lightbox-body"></div>
+    <div class="lightbox__footer">
+      <span id="lightbox-caption"></span>
+      <span style="font-family:var(--font-mono);font-size:var(--text-xs);text-transform:uppercase;">ESC / ← / →</span>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span id="footer-brand">disc-source · Software Index</span>
+      <a href="./index.html">Back to Index ↑</a>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/detail.js"></script>
+</body>
+</html>
